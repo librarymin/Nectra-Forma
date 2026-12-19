@@ -1,0 +1,21 @@
+// Actual Canvas backend rendering, validation, and deterministic motion showcase.
+const fs=require('fs'),vm=require('vm'),assert=require('assert'),path=require('path'),{createCanvas}=require('@napi-rs/canvas');
+const el={},saved={};function fake(id){return {id,value:({volume:'.65',intensity:'1',density:'1',ratio:'16:9',quality:'1080',duration:'15',caption:'',subtitle:'',theme:'sky',typography:'minimal',fontSize:'1',template:'single',sceneInterval:'8',midiOffset:'0',midiChannel:'-1',layerSource:'master',artCategory:'all'})[id]||'',checked:['labels','showSubtitle','showBpm','showKey','showDuration'].includes(id),style:{},dataset:{},classList:{toggle(){},add(){},remove(){}},append(){},replaceChildren(){},setAttribute(){},textContent:''}}
+const preview=createCanvas(640,800),doc={documentElement:{dataset:{}},getElementById(id){return id==='preview'?preview:el[id]??=fake(id)},createElement(id){return id==='canvas'?createCanvas(160,88):fake('new')},createTextNode(s){return s},querySelectorAll(){return []},body:{}};
+const sb={document:doc,window:{addEventListener(){}},localStorage:{getItem:k=>saved[k]??null,setItem:(k,v)=>saved[k]=v},requestAnimationFrame:()=>1,setTimeout,Math,console,TextEncoder};vm.createContext(sb);
+for(const f of ['studio-ui','shader-engine','motion-engine','material-engine','animation','offline-render','art-engine','studio-services','music','visual-engine','organic-engine','gpu-effects','effect-chain','art-templates','composition-engine','composition','forma'])vm.runInContext(fs.readFileSync(path.join(__dirname,'../'+f+'.js'),'utf8'),sb);
+const run=(s)=>vm.runInContext(s,sb),hash=()=>require('crypto').createHash('sha256').update(preview.toBuffer('image/png')).digest('hex');
+
+const get=(c,x,y)=>Array.from(c.getContext('2d').getImageData(x,y,1,1).data);
+sb.testCanvas=createCanvas(200,200);
+function mask(m){sb.mask=m;run("{let gg=testCanvas.getContext('2d');gg.clearRect(0,0,200,200);gg.fillStyle='#f00';gg.fillRect(0,0,200,200);applyLocalMask(gg,200,200,{...maskDefaults(),...mask})}")}
+mask({kind:'radial',size:.2,feather:.15});assert.equal(get(sb.testCanvas,100,100)[3],255);assert.equal(get(sb.testCanvas,195,100)[3],0);assert(get(sb.testCanvas,151,100)[3]>0&&get(sb.testCanvas,151,100)[3]<255);
+mask({kind:'ring',size:.4,feather:.05});assert.equal(get(sb.testCanvas,100,100)[3],0);assert.equal(get(sb.testCanvas,167,100)[3],255);
+mask({kind:'linear',size:.42,feather:.2,angle:0});assert.equal(get(sb.testCanvas,20,100)[3],255);assert.equal(get(sb.testCanvas,180,100)[3],0);
+mask({kind:'linear',size:.42,feather:.2,angle:90,invert:true});assert.equal(get(sb.testCanvas,100,20)[3],0);assert.equal(get(sb.testCanvas,100,180)[3],255);
+run("layers=[layerDefaults('aeolian')];selectedLayer=0;layers[0].mask.kind='ring';layers[0].layerPalette=2;layers[0].layerShadow=.25;addLayer(true);layers[1].mask.kind='linear';layers[1].layerPalette=4");
+assert.equal(run('layers[0].mask.kind'),'ring');let state=JSON.parse(JSON.stringify(run('sceneState()')));sb.state=state;run('applyScene(state)');assert.equal(run('layers[0].layerPalette'),2);assert.equal(run('layers[1].mask.kind'),'linear');state.layers[0].mask.feather=99;sb.state=state;assert.throws(()=>run('applyScene(state)'));for(const l of state.layers)for(const k of ['mask','layerPalette','layerShadow'])delete l[k];sb.state=state;run('applyScene(state)');assert.equal(run('layers[0].mask.kind'),'none');
+run("layers=[layerDefaults('aeolian'),layerDefaults('fluxbirds')];selectedLayer=1;$('labels').checked=false;$('showSubtitle').checked=false;$('showDuration').checked=false;$('transparent').checked=true;renderScene(preview,2)");let a=hash();run("layers[1].mask.kind='previous';renderScene(preview,2)");assert.notEqual(hash(),a);let m=hash();run('renderScene(preview,2)');assert.equal(hash(),m);run("layers[1].mask.invert=true;renderScene(preview,2)");assert.notEqual(hash(),m);
+run("layers[1].mask.kind='none';layers[1].layerPalette=3;layers[1].layerShadow=.4;renderScene(preview,2)");assert.notEqual(hash(),a);
+let all=new Set();for(const b of run('blends')){run(`layers[1].blend='${b}';renderScene(preview,2)`);all.add(hash())}assert(all.size>=8,'blend variety '+all.size);
+console.log('Radial/ring/linear masks, feather/inversion, previous matte, 13 blend modes, per-layer palette, shadow, independent copies and v9 migration passed');

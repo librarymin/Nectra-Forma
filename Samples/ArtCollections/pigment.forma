@@ -1,0 +1,124 @@
+{
+  "format": "nectra-forma",
+  "version": 9,
+  "masterChain": [
+    {
+      "type": "grain",
+      "amount": 0.55,
+      "mod": "none",
+      "depth": 0,
+      "enabled": true
+    }
+  ],
+  "stems": {
+    "drums": {
+      "name": "Drums",
+      "offset": 0,
+      "volume": 1
+    },
+    "bass": {
+      "name": "Bass",
+      "offset": 0,
+      "volume": 1
+    },
+    "other": {
+      "name": "Other",
+      "offset": 0,
+      "volume": 1
+    }
+  },
+  "effects": {
+    "glow": 0,
+    "echo": 0,
+    "warp": 0,
+    "grain": 0
+  },
+  "sceneFade": 0.75,
+  "metadata": {
+    "subtitle": true,
+    "bpm": false,
+    "key": false,
+    "duration": false
+  },
+  "autoScenes": false,
+  "sceneInterval": 8,
+  "midiOffset": 0,
+  "midiChannel": -1,
+  "layers": [
+    {
+      "look": "lacuna",
+      "source": "master",
+      "x": -0.015,
+      "y": 0.04,
+      "scale": 0.88,
+      "opacity": 1,
+      "rotation": 0,
+      "blend": "source-over",
+      "visible": true,
+      "engine": "expressive",
+      "stroke": 1,
+      "flow": 1,
+      "texture": 1,
+      "seed": 314,
+      "reveal": false,
+      "keyframes": [],
+      "ease": "smooth",
+      "reaction": {
+        "band": "full",
+        "gain": 1,
+        "smooth": 0,
+        "bass": 1,
+        "mid": 1,
+        "treble": 1
+      },
+      "chain": []
+    },
+    {
+      "look": "paperfold",
+      "source": "master",
+      "x": 0.16,
+      "y": 0.12,
+      "scale": 0.65,
+      "opacity": 0.37,
+      "rotation": 0,
+      "blend": "source-over",
+      "visible": true,
+      "engine": "expressive",
+      "stroke": 1,
+      "flow": 1,
+      "texture": 1,
+      "seed": 314,
+      "reveal": false,
+      "keyframes": [],
+      "ease": "smooth",
+      "reaction": {
+        "band": "full",
+        "gain": 1,
+        "smooth": 0,
+        "bass": 1,
+        "mid": 1,
+        "treble": 1
+      },
+      "chain": []
+    }
+  ],
+  "ratio": "4:5",
+  "caption": "Signal Bloom",
+  "subtitle": "Nectra Forma / Artist study",
+  "typography": "editorial",
+  "fontSize": 0.72,
+  "border": false,
+  "labels": true,
+  "transparent": false,
+  "intensity": 1,
+  "density": 1,
+  "palette": {
+    "bg": "#faf6ee",
+    "colors": [
+      "#844e66",
+      "#d29a91",
+      "#847eab",
+      "#b5a47c"
+    ]
+  }
+}

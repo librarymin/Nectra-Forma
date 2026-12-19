@@ -1,0 +1,27 @@
+# Local build, dependency and render output
+Desktop/
+Windows/bin/
+Windows/obj/
+AI/.venv/
+node_modules/
+__pycache__/
+*.py[cod]
+*.log
+Tools/
+.env
+.vscode/
+.DS_Store
+*.zip
+# Personal audio and generated media (curated samples are tracked)
+*.wav
+*.flac
+*.mp3
+*.m4a
+*.webm
+*.mp4
+!Samples/**/*.mp4
+
+.env.*
+!.env.example
+*.pem
+*.key

@@ -1,0 +1,97 @@
+{
+  "passed": 15,
+  "total": 15,
+  "suites": [
+    {
+      "test": "core.cjs",
+      "passed": true,
+      "seconds": 44.96,
+      "output": "FFT: { bpm: 119, key: 'A maj', peak: '-7.8', rms: '-18.6', count: 250 }\nMIDI running status, tempo changes, note lookup, and scene segmentation passed\naeroglass 115270\nporcelainbloom 193159\nsatinloop 127525\nopalveil 75042\nmercuryfold 82048\nmineral 251552\ninkdiffuse 108737\ncellular 202691\ndyeplume 129220\nstreamweave 362832\nfluxbirds 270457\naeolian 177021\nlacuna 172325\nfoldlight 176880\nmurmur 111625\npaperfold 166597\nprintscore 57383\npearl 74722\nchrysalis 192369\ntidal 248908\nkinetic 81639\nglass 114545\ndust 71344\nsilk 126449\nliquid 254650\nsculpture 120529\nnebula 48711\norbit 239513\npulse 26601\nwave 37518\nphase 10609\nparticles 104493\nribbon 134466\nbloom 181705\nripple 256800\ngrid 34547\ntunnel 168924\naurora 160289\ncomet 19528\nprism 109493\npendulum 31113\nspark 16980\nmeter 10218\nhelix 283161\nlens 190146\npianoroll 9601\nfalling 13187\nnoteorbit 17537\ndrumwave 11522\nstemmeters 9494\npitchtrail 18017\nhalo 133081\nwater 220151\nhex 41394\nlissajous 215562\nbeacon 207415\nchromaflow 11989\natlas 19431\ngroove 161070\nink 364770\nconstellation 53011\nweave 80727\nstrata 139447\ntessera 16279\nradial 90153\nthread 76804\nsilhouette 49041\nseism 235892\nbarcode 16783\nmosaic 44687\ndial 92502\nfold 40233\nridgewalk 48528\npetri 195177\nrays 89950\nscoremap 11131\nchordatlas 17512\nnotematrix 15833\nvelocityprint 8731\nstematlas 30372\nstructuremap 9025\nfolded 52663\nsundial 131791\ndotprint 29973\nbandbook 31439\nspectralis 16054\ntopoline 218642\n82 unique legacy renders and 5 Material compatibility renders, 15 palettes, custom color selection, theme setting, and FFT passed.\n5 templates, layer operations, scene restoration and validation, PDF serialization passed.\nDemo synthesis, three real isolated synthetic stems and MIDI generation passed.\nMIDI only import, PCM synthesis, transport, switching, source deletion, MIDI deletion and independent metadata toggles passed.\nExplicit time readout and scene crossfade passed.\nExpressive determinism, seed, Classic fallback and artwork reveal verified\nFrequency selection, layer sensitivity, duplicate isolation, timeline mapping/drawing/seeking and v6 migration passed\nKeyframe interpolation, independent duplicates, 4 deterministic effects, v6 roundtrip and v5 migration passed\n5 arbitrary stems, duplicate names, mismatched durations, failure report, offset and v8 project verified\nTimeline keyframe drag and individual audition transport verified (mock Web Audio)\n"
+    },
+    {
+      "test": "composition_checks.cjs",
+      "passed": true,
+      "seconds": 10.84,
+      "output": "Radial/ring/linear masks, feather/inversion, previous matte, 13 blend modes, per-layer palette, shadow, independent copies and v9 migration passed\n"
+    },
+    {
+      "test": "edition_checks.cjs",
+      "passed": true,
+      "seconds": 41.9,
+      "output": "bluehour background persistence and old-scene migration passed\npapermoon background persistence and old-scene migration passed\nmistral background persistence and old-scene migration passed\nafterimage background persistence and old-scene migration passed\nlumen background persistence and old-scene migration passed\ndaybreak background persistence and old-scene migration passed\nTypography wrapping checks passed\n"
+    },
+    {
+      "test": "quality_checks.cjs",
+      "passed": true,
+      "seconds": 5.44,
+      "output": "Raster size, budget cap, adaptive hysteresis, sample policy, deterministic SSAA, alpha, native realtime passed\n"
+    },
+    {
+      "test": "workspace_checks.cjs",
+      "passed": true,
+      "seconds": 32.67,
+      "output": "Undo/redo, bounded history, branch invalidation, template and duplicate restore, continuous slider, pointer commit/cancel, snapping, guide export isolation, nudge and favorites passed\n"
+    },
+    {
+      "test": "release_checks.cjs",
+      "passed": true,
+      "seconds": 33.06,
+      "output": "Recovery: unchanged/no overwrite, save/restore/forget/disabled, malformed draft, legacy migration defaults, unknown field stripping, stem integrity and private diagnostics passed\nLighting template persistence, classic migration and invalid value rejection passed\n"
+    },
+    {
+      "test": "organic_checks.cjs",
+      "passed": true,
+      "seconds": 3.08,
+      "output": "streamweave time determinism, movement and visible contrast 82998\nfluxbirds time determinism, movement and visible contrast 55999\n"
+    },
+    {
+      "test": "release_helper.py",
+      "passed": true,
+      "seconds": 0.6,
+      "output": "Assets, version, host/origin/token, stale-job cleanup and active-job retention passed\n"
+    },
+    {
+      "test": "art_collection.cjs",
+      "passed": true,
+      "seconds": 79.19,
+      "output": "collection frostlight 768 960\ncollection roseveil 768 960\ncollection quiettide 768 960\ncollection afterdark 768 960\ncollection breeze 768 960\ncollection pigment 768 960\ncollection silver 540 960\ncollection nocturne 960 960\ncollection archive 768 960\ncollection porcelain 540 960\ncollection mineralstudy 768 960\ncollection inkstudy 768 960\ncollection cellstudy 540 960\ncollection dyeprint 768 960\ncollection glassobject 768 960\ncollection porcelainobject 768 960\ncollection satinobject 768 960\ncollection opalobject 960 960\ncollection metalobject 768 960\ncollection azureorbit 768 960\ncollection lilacreverie 768 960\ncollection nightmercury 540 960\ncollection porcelainimprint 960 960\ncollection bluehour 768 960\ncollection papermoon 960 960\ncollection mistral 768 960\ncollection afterimage 960 960\ncollection lumen 540 960\ncollection daybreak 540 960\neffect mirror deterministic\neffect repeat deterministic\neffect warp deterministic\neffect twist deterministic\neffect echo deterministic\neffect bloom deterministic\neffect blur deterministic\neffect chromatic deterministic\neffect tone deterministic\neffect grain deterministic\neffect halftone deterministic\neffect vignette deterministic\neffect kaleido deterministic\neffect lens deterministic\neffect duotone deterministic\neffect dither deterministic\neffect halation deterministic\neffect paper deterministic\nchain order, modulation, independent copies, v9 round trip, v8 migration, invalid effect rejection passed\n"
+    },
+    {
+      "test": "material_motion.cjs",
+      "passed": true,
+      "seconds": 9.36,
+      "output": "Deterministic motion, seek, response profiles, zero gain/depth, source isolation, decaying transient and v9 optional-field migration passed\n8-second motion inputs from actual original demo PCM and FFT generated\n"
+    },
+    {
+      "test": "local_helper.py",
+      "passed": true,
+      "seconds": 2.92,
+      "output": "h264 libx264 verified video + AAC audio\nhevc libx265 verified video + AAC audio\nav1 libsvtav1 verified video + AAC audio\n"
+    },
+    {
+      "test": "offline_helper.py",
+      "passed": true,
+      "seconds": 0.95,
+      "output": "24/24 frames, fixed 24fps, AAC, sequence validation and receiving-job cancellation verified\n"
+    },
+    {
+      "test": "shader_egl.py",
+      "passed": true,
+      "seconds": 6.1,
+      "output": "GL: b'OpenGL ES 3.2 Mesa 25.0.7-2+deb13u1' b'llvmpipe (LLVM 19.1.7, 256 bits)'\n20 shader materials rendered; deterministic time, movement, alpha and 14 Studio/Organic audio responses verified\n"
+    },
+    {
+      "test": "material_egl.py",
+      "passed": true,
+      "seconds": 4.05,
+      "output": "GL: b'OpenGL ES 3.2 Mesa 25.0.7-2+deb13u1' b'llvmpipe (LLVM 19.1.7, 256 bits)'\n5 material shaders rendered; deterministic time, movement, alpha, audio, motion-only geometry response and four distinct lighting rigs verified\n"
+    },
+    {
+      "test": "effects_egl.py",
+      "passed": true,
+      "seconds": 5.55,
+      "output": "GL: b'OpenGL ES 3.2 Mesa 25.0.7-2+deb13u1' b'llvmpipe (LLVM 19.1.7, 256 bits)'\nGPU effect mirror identity/alpha/determinism verified\nGPU effect repeat identity/alpha/determinism verified\nGPU effect warp identity/alpha/determinism verified\nGPU effect twist identity/alpha/determinism verified\nGPU effect echo identity/alpha/determinism verified\nGPU effect bloom identity/alpha/determinism verified\nGPU effect blur identity/alpha/determinism verified\nGPU effect chromatic identity/alpha/determinism verified\nGPU effect tone identity/alpha/determinism verified\nGPU effect grain identity/alpha/determinism verified\nGPU effect halftone identity/alpha/determinism verified\nGPU effect vignette identity/alpha/determinism verified\nGPU effect kaleido identity/alpha/determinism verified\nGPU effect lens identity/alpha/determinism verified\nGPU effect duotone identity/alpha/determinism verified\nGPU effect dither identity/alpha/determinism verified\nGPU effect halation identity/alpha/determinism verified\nGPU effect paper identity/alpha/determinism verified\nGPU ordered eight-pass ping-pong, animation, no-op, orientation and alpha passed\n"
+    }
+  ],
+  "final_material_shader_recheck": "GL: b'OpenGL ES 3.2 Mesa 25.0.7-2+deb13u1' b'llvmpipe (LLVM 19.1.7, 256 bits)'\n5 material shaders rendered; deterministic time, movement, alpha, audio, motion-only geometry response and four distinct lighting rigs verified\n"
+}

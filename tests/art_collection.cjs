@@ -1,0 +1,27 @@
+// Actual Canvas backend rendering, validation, and deterministic motion showcase.
+const fs=require('fs'),vm=require('vm'),assert=require('assert'),path=require('path'),{createCanvas}=require('@napi-rs/canvas');
+const el={},saved={};function fake(id){return {id,value:({volume:'.65',intensity:'1',density:'1',ratio:'16:9',quality:'1080',duration:'15',caption:'',subtitle:'',theme:'sky',typography:'minimal',fontSize:'1',template:'single',sceneInterval:'8',midiOffset:'0',midiChannel:'-1',layerSource:'master',artCategory:'all'})[id]||'',checked:['labels','showSubtitle','showBpm','showKey','showDuration'].includes(id),style:{},dataset:{},classList:{toggle(){},add(){},remove(){}},append(){},replaceChildren(){},setAttribute(){},textContent:''}}
+const preview=createCanvas(640,800),doc={documentElement:{dataset:{}},getElementById(id){return id==='preview'?preview:el[id]??=fake(id)},createElement(id){return id==='canvas'?createCanvas(160,88):fake('new')},createTextNode(s){return s},querySelectorAll(){return []},body:{}};
+const sb={document:doc,window:{addEventListener(){}},localStorage:{getItem:k=>saved[k]??null,setItem:(k,v)=>saved[k]=v},requestAnimationFrame:()=>1,setTimeout,Math,console,TextEncoder};vm.createContext(sb);
+for(const f of ['studio-ui','shader-engine','motion-engine','material-engine','animation','offline-render','art-engine','studio-services','music','visual-engine','organic-engine','gpu-effects','effect-chain','art-templates','composition-engine','composition','forma'])vm.runInContext(fs.readFileSync(path.join(__dirname,'../'+f+'.js'),'utf8'),sb);
+const run=(s)=>vm.runInContext(s,sb),hash=()=>require('crypto').createHash('sha256').update(preview.toBuffer('image/png')).digest('hex');
+(async()=>{
+const out=process.env.FORMA_COLLECTION||'/tmp/forma11-collection';fs.mkdirSync(out,{recursive:true});
+await run(`(async()=>{ctx={currentTime:0,createBuffer:(channels,length,sampleRate)=>{const data=Array.from({length:channels},()=>new Float32Array(length));return {numberOfChannels:channels,length,sampleRate,duration:length/sampleRate,getChannelData:i=>data[i]}}};await demo();$('caption').value='Signal Bloom';$('subtitle').value='Nectra Forma / Artist study'})()`);
+const ids=run('Object.keys(artTemplates)');
+for(const id of ids){run(`templateLayout('${id}');renderScene(preview,2)`);assert(run('layers.length')>=1);let a=hash();run('renderScene(preview,2)');assert.equal(hash(),a);fs.writeFileSync(path.join(out,id+'.png'),preview.toBuffer('image/png'));let state=JSON.parse(JSON.stringify(run('sceneState()')));sb.state=state;run('applyScene(state);renderScene(preview,2)');assert.equal(hash(),a,'template restore '+id);fs.writeFileSync(path.join(out,id+'.forma'),JSON.stringify(state,null,2));console.log('collection',id,preview.width,preview.height)}
+run("layers=[layerDefaults('aeolian')];selectedLayer=0;masterChain=[];effects=fxDefaults();$('labels').checked=false;$('showSubtitle').checked=false;$('ratio').value='4:5';resize();renderScene(preview,1)");const normal=hash();
+for(const id of run('Object.keys(effectRegistry)')){run(`masterChain=[makeEffect('${id}',.8)];renderScene(preview,1)`);assert.notEqual(hash(),normal,id);let a=hash();run('renderScene(preview,1)');assert.equal(hash(),a,id);console.log('effect',id,'deterministic')}
+run("masterChain=[makeEffect('warp',.7),makeEffect('mirror',.8)];renderScene(preview,1)");let a=hash();run('masterChain.reverse();renderScene(preview,1)');assert.notEqual(a,hash());
+run("masterChain=[];layers[0].chain=[makeEffect('mirror',.7,'bass',.2)];addLayer(true);layers[1].chain[0].amount=.1");assert.equal(run('layers[0].chain[0].amount'),.7);
+assert(run("effectAmount(makeEffect('warp',.2,'bass',.5),{bands:Array(48).fill(.5),rms:.1,hit:.5})")>.2);
+let state=JSON.parse(JSON.stringify(run('sceneState()')));sb.state=state;run('applyScene(state)');assert.equal(run('layers[0].chain[0].type'),'mirror');state.masterChain=[{type:'unknown',enabled:true,amount:1,mod:'none',depth:0}];sb.state=state;assert.throws(()=>run('applyScene(state)'));state.version=8;sb.state=state;run('applyScene(state)');assert.equal(run('masterChain.length+layers[0].chain.length'),0);
+console.log('chain order, modulation, independent copies, v9 round trip, v8 migration, invalid effect rejection passed');
+if(process.env.FORMA_COLLECTION_VIDEO){
+ // 4 original art collections, 2 seconds each, exact time-addressed frames
+ const names=['breeze','pigment','silver','nocturne'];let i=0;
+ for(let id of names){run(`templateLayout('${id}');$('ratio').value='4:5';$('labels').checked=true;$('caption').value='SIGNAL BLOOM';$('subtitle').value='Nectra Forma';`);preview.width=480;preview.height=600;
+ for(let j=0;j<48;j++,i++){run(`renderScene(preview,${i/24})`);fs.writeFileSync(path.join(out,'frame'+String(i).padStart(4,'0')+'.png'),preview.toBuffer('image/png'))}}
+ const pcm=run('buffer.getChannelData(0).slice(0,44100*8)');let wav=Buffer.alloc(44+pcm.length*2);wav.write('RIFF');wav.writeUInt32LE(wav.length-8,4);wav.write('WAVEfmt ',8);wav.writeUInt32LE(16,16);wav.writeUInt16LE(1,20);wav.writeUInt16LE(1,22);wav.writeUInt32LE(44100,24);wav.writeUInt32LE(88200,28);wav.writeUInt16LE(2,32);wav.writeUInt16LE(16,34);wav.write('data',36);wav.writeUInt32LE(pcm.length*2,40);for(let i=0;i<pcm.length;i++)wav.writeInt16LE(Math.round(Math.max(-1,Math.min(1,pcm[i]))*32767),44+i*2);fs.writeFileSync(path.join(out,'sample.wav'),wav);
+}
+})().catch(e=>{console.error(e);process.exit(1)});

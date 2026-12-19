@@ -1,0 +1,14 @@
+{
+  "name": "nectra-forma",
+  "version": "0.21.0",
+  "private": true,
+  "description": "Local-first generative visual art studio; test tools only",
+  "scripts": {
+    "test": "python tests/run_suite.py --core",
+    "test:full": "python tests/run_suite.py"
+  },
+  "devDependencies": {
+    "@napi-rs/canvas": "0.1.100"
+  },
+  "license": "MIT"
+}

@@ -1,0 +1,20 @@
+// Actual Canvas backend rendering, validation, and deterministic motion showcase.
+const fs=require('fs'),vm=require('vm'),assert=require('assert'),path=require('path'),{createCanvas}=require('@napi-rs/canvas');
+const el={},saved={};function fake(id){return {id,value:({volume:'.65',intensity:'1',density:'1',ratio:'16:9',quality:'1080',duration:'15',caption:'',subtitle:'',theme:'sky',typography:'minimal',fontSize:'1',template:'single',sceneInterval:'8',midiOffset:'0',midiChannel:'-1',layerSource:'master',artCategory:'all'})[id]||'',checked:['labels','showSubtitle','showBpm','showKey','showDuration'].includes(id),style:{},dataset:{},classList:{toggle(){},add(){},remove(){}},append(){},replaceChildren(){},setAttribute(){},textContent:''}}
+const preview=createCanvas(640,800),doc={documentElement:{dataset:{}},getElementById(id){return id==='preview'?preview:el[id]??=fake(id)},createElement(id){return id==='canvas'?createCanvas(160,88):fake('new')},createTextNode(s){return s},querySelectorAll(){return []},body:{}};
+const sb={document:doc,window:{addEventListener(){}},localStorage:{getItem:k=>saved[k]??null,setItem:(k,v)=>saved[k]=v},requestAnimationFrame:()=>1,setTimeout,Math,console,TextEncoder};vm.createContext(sb);
+for(const f of ['studio-ui','shader-engine','motion-engine','material-engine','animation','offline-render','art-engine','studio-services','music','visual-engine','organic-engine','gpu-effects','effect-chain','art-templates','composition-engine','composition','forma'])vm.runInContext(fs.readFileSync(path.join(__dirname,'../'+f+'.js'),'utf8'),sb);
+
+const run=s=>vm.runInContext(s,sb);
+(async()=>{
+const out=process.env.FORMA_GPU_INPUT||'/tmp/forma12-input';fs.mkdirSync(out,{recursive:true});
+await run(`(async()=>{ctx={currentTime:0,createBuffer:(channels,length,sampleRate)=>{const data=Array.from({length:channels},()=>new Float32Array(length));return {numberOfChannels:channels,length,sampleRate,duration:length/sampleRate,getChannelData:i=>data[i]}}};await demo();$('labels').checked=false;$('showSubtitle').checked=false;$('showBpm').checked=false;$('showKey').checked=false;$('showDuration').checked=false})()`);
+let records=[],names=[['breeze','optical'],['pigment','print'],['nocturne','dream'],['porcelain','prism']];
+for(let k=0;k<names.length;k++){let [id,finish]=names[k];run(`templateLayout('${id}');masterChain=[];$('labels').checked=false;$('showSubtitle').checked=false;$('showBpm').checked=false;$('showKey').checked=false;$('showDuration').checked=false;$('ratio').value='4:5';fxPreference='canvas'`);preview.width=480;preview.height=600;
+ let colors=JSON.parse(JSON.stringify(run('getPalette().colors')));
+ for(let j=0;j<48;j++){let n=k*48+j,t=n/24;run(`masterChain=[];renderScene(preview,${t})`);let name='frame'+String(n).padStart(4,'0')+'.png';fs.writeFileSync(path.join(out,name),preview.toBuffer('image/png'));
+ let chain=JSON.parse(JSON.stringify(run(`fxFinishes['${finish}'].map(([id,a,m,d])=>makeEffect(id,a,m||'none',d||0)).map(e=>({type:e.type,amount:effectAmount(e,frame(${t}))}))`)));records.push({name,time:t,colors,chain,id,finish});
+ if(j===24){run(`masterChain=fxFinishes['${finish}'].map(([id,a,m,d])=>makeEffect(id,a,m||'none',d||0));renderScene(preview,${t})`);fs.writeFileSync(path.join(out,'cpu-'+id+'.png'),preview.toBuffer('image/png'))}
+ }console.log('rendered source frames',id)}
+fs.writeFileSync(path.join(out,'records.json'),JSON.stringify(records));const pcm=run('buffer.getChannelData(0).slice(0,44100*8)');let wav=Buffer.alloc(44+pcm.length*2);wav.write('RIFF');wav.writeUInt32LE(wav.length-8,4);wav.write('WAVEfmt ',8);wav.writeUInt32LE(16,16);wav.writeUInt16LE(1,20);wav.writeUInt16LE(1,22);wav.writeUInt32LE(44100,24);wav.writeUInt32LE(88200,28);wav.writeUInt16LE(2,32);wav.writeUInt16LE(16,34);wav.write('data',36);wav.writeUInt32LE(pcm.length*2,40);for(let i=0;i<pcm.length;i++)wav.writeInt16LE(Math.round(Math.max(-1,Math.min(1,pcm[i]))*32767),44+i*2);fs.writeFileSync(path.join(out,'sample.wav'),wav);
+})().catch(e=>{console.error(e);process.exit(1)});

@@ -1,0 +1,153 @@
+{
+  "format": "nectra-forma",
+  "version": 9,
+  "masterChain": [
+    {
+      "type": "grain",
+      "amount": 0.16,
+      "mod": "none",
+      "depth": 0,
+      "enabled": true
+    }
+  ],
+  "stems": {
+    "drums": {
+      "name": "Drums",
+      "offset": 0,
+      "volume": 1
+    },
+    "bass": {
+      "name": "Bass",
+      "offset": 0,
+      "volume": 1
+    },
+    "other": {
+      "name": "Other",
+      "offset": 0,
+      "volume": 1
+    }
+  },
+  "effects": {
+    "glow": 0,
+    "echo": 0,
+    "warp": 0,
+    "grain": 0
+  },
+  "sceneFade": 0.75,
+  "metadata": {
+    "subtitle": true,
+    "bpm": false,
+    "key": false,
+    "duration": false
+  },
+  "autoScenes": false,
+  "sceneInterval": 8,
+  "midiOffset": 0,
+  "midiChannel": -1,
+  "layers": [
+    {
+      "look": "inkdiffuse",
+      "source": "master",
+      "x": -0.09,
+      "y": -0.12,
+      "scale": 1.18,
+      "opacity": 1,
+      "rotation": -25,
+      "blend": "source-over",
+      "visible": true,
+      "engine": "expressive",
+      "stroke": 1,
+      "flow": 1,
+      "texture": 1,
+      "seed": 314,
+      "reveal": false,
+      "motionStyle": "drift",
+      "motionDepth": 0.75,
+      "motionInertia": 0.55,
+      "mask": {
+        "kind": "radial",
+        "x": 0,
+        "y": 0,
+        "size": 0.49,
+        "feather": 0.2,
+        "angle": 0,
+        "invert": false
+      },
+      "layerPalette": -1,
+      "layerShadow": 0,
+      "keyframes": [],
+      "ease": "smooth",
+      "reaction": {
+        "band": "full",
+        "gain": 1,
+        "smooth": 0,
+        "bass": 1,
+        "mid": 1,
+        "treble": 1
+      },
+      "chain": []
+    },
+    {
+      "look": "streamweave",
+      "source": "master",
+      "x": 0.06,
+      "y": -0.13,
+      "scale": 1.13,
+      "opacity": 0.32,
+      "rotation": 33,
+      "blend": "multiply",
+      "visible": true,
+      "engine": "expressive",
+      "stroke": 1,
+      "flow": 1,
+      "texture": 1,
+      "seed": 314,
+      "reveal": false,
+      "motionStyle": "drift",
+      "motionDepth": 0.75,
+      "motionInertia": 0.55,
+      "mask": {
+        "kind": "radial",
+        "x": 0,
+        "y": 0,
+        "size": 0.41,
+        "feather": 0.23,
+        "angle": 0,
+        "invert": false
+      },
+      "layerPalette": 4,
+      "layerShadow": 0,
+      "keyframes": [],
+      "ease": "smooth",
+      "reaction": {
+        "band": "full",
+        "gain": 1,
+        "smooth": 0,
+        "bass": 1,
+        "mid": 1,
+        "treble": 1
+      },
+      "chain": []
+    }
+  ],
+  "ratio": "1:1",
+  "caption": "Afterimage",
+  "subtitle": "Nectra Forma",
+  "typography": "coverline",
+  "backgroundStyle": "paper",
+  "fontSize": 0.98,
+  "border": false,
+  "labels": true,
+  "transparent": false,
+  "intensity": 1,
+  "density": 1,
+  "palette": {
+    "bg": "#f9f1ef",
+    "colors": [
+      "#643950",
+      "#b16f8b",
+      "#c6a9d7",
+      "#e8b192"
+    ]
+  }
+}

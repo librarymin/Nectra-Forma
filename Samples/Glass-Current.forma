@@ -1,0 +1,146 @@
+{
+  "format": "nectra-forma",
+  "version": 6,
+  "effects": {
+    "glow": 0.15,
+    "echo": 0.1,
+    "warp": 0,
+    "grain": 0.12
+  },
+  "sceneFade": 0.75,
+  "metadata": {
+    "subtitle": true,
+    "bpm": false,
+    "key": false,
+    "duration": true
+  },
+  "autoScenes": false,
+  "sceneInterval": 8,
+  "midiOffset": 0,
+  "midiChannel": -1,
+  "layers": [
+    {
+      "look": "liquid",
+      "source": "master",
+      "x": 0,
+      "y": 0,
+      "scale": 0.87,
+      "opacity": 0.65,
+      "rotation": 0,
+      "blend": "source-over",
+      "visible": true,
+      "engine": "expressive",
+      "stroke": 1,
+      "flow": 1,
+      "texture": 1,
+      "seed": 314,
+      "reveal": false,
+      "ease": "smooth",
+      "keyframes": [
+        {
+          "t": 0,
+          "x": -0.12,
+          "y": 0,
+          "scale": 0.65,
+          "opacity": 0.35,
+          "rotation": 0
+        },
+        {
+          "t": 6,
+          "x": 0,
+          "y": 0,
+          "scale": 0.98,
+          "opacity": 0.75,
+          "rotation": 25
+        },
+        {
+          "t": 12,
+          "x": 0.12,
+          "y": 0,
+          "scale": 0.85,
+          "opacity": 0.65,
+          "rotation": 50
+        },
+        {
+          "t": 20,
+          "x": 0,
+          "y": 0,
+          "scale": 0.7,
+          "opacity": 0.4,
+          "rotation": 90
+        }
+      ]
+    },
+    {
+      "look": "sculpture",
+      "source": "master",
+      "x": 0,
+      "y": 0,
+      "scale": 1,
+      "opacity": 1,
+      "rotation": 0,
+      "blend": "source-over",
+      "visible": true,
+      "engine": "expressive",
+      "stroke": 1,
+      "flow": 1,
+      "texture": 1,
+      "seed": 314,
+      "reveal": false,
+      "ease": "smooth",
+      "keyframes": [
+        {
+          "t": 0,
+          "x": 0.14,
+          "y": 0.02,
+          "scale": 0.7,
+          "opacity": 0.8,
+          "rotation": -15
+        },
+        {
+          "t": 6,
+          "x": 0,
+          "y": 0,
+          "scale": 1.2,
+          "opacity": 1,
+          "rotation": 0
+        },
+        {
+          "t": 12,
+          "x": -0.12,
+          "y": 0.02,
+          "scale": 0.85,
+          "opacity": 0.95,
+          "rotation": 15
+        },
+        {
+          "t": 20,
+          "x": 0,
+          "y": 0,
+          "scale": 0.95,
+          "opacity": 1,
+          "rotation": 0
+        }
+      ]
+    }
+  ],
+  "ratio": "16:9",
+  "caption": "Glass Current",
+  "subtitle": "Shader & Animation",
+  "typography": "minimal",
+  "fontSize": 1,
+  "border": false,
+  "labels": true,
+  "transparent": false,
+  "intensity": 1,
+  "density": 1,
+  "palette": {
+    "bg": "#f8fbff",
+    "colors": [
+      "#3972a6",
+      "#7fb8e4",
+      "#aca1d8",
+      "#70b9b5"
+    ]
+  }
+}

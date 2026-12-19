@@ -1,0 +1,131 @@
+{
+  "format": "nectra-forma",
+  "version": 9,
+  "masterChain": [
+    {
+      "type": "chromatic",
+      "amount": 0.13,
+      "mod": "none",
+      "depth": 0,
+      "enabled": true
+    },
+    {
+      "type": "grain",
+      "amount": 0.25,
+      "mod": "none",
+      "depth": 0,
+      "enabled": true
+    }
+  ],
+  "stems": {
+    "drums": {
+      "name": "Drums",
+      "offset": 0,
+      "volume": 1
+    },
+    "bass": {
+      "name": "Bass",
+      "offset": 0,
+      "volume": 1
+    },
+    "other": {
+      "name": "Other",
+      "offset": 0,
+      "volume": 1
+    }
+  },
+  "effects": {
+    "glow": 0,
+    "echo": 0,
+    "warp": 0,
+    "grain": 0
+  },
+  "sceneFade": 0.75,
+  "metadata": {
+    "subtitle": true,
+    "bpm": false,
+    "key": false,
+    "duration": false
+  },
+  "autoScenes": false,
+  "sceneInterval": 8,
+  "midiOffset": 0,
+  "midiChannel": -1,
+  "layers": [
+    {
+      "look": "foldlight",
+      "source": "master",
+      "x": 0,
+      "y": -0.04,
+      "scale": 0.9,
+      "opacity": 1,
+      "rotation": 0,
+      "blend": "source-over",
+      "visible": true,
+      "engine": "expressive",
+      "stroke": 1,
+      "flow": 1,
+      "texture": 1,
+      "seed": 314,
+      "reveal": false,
+      "keyframes": [],
+      "ease": "smooth",
+      "reaction": {
+        "band": "full",
+        "gain": 1,
+        "smooth": 0,
+        "bass": 1,
+        "mid": 1,
+        "treble": 1
+      },
+      "chain": []
+    },
+    {
+      "look": "aeolian",
+      "source": "master",
+      "x": -0.025,
+      "y": 0.17,
+      "scale": 0.75,
+      "opacity": 0.63,
+      "rotation": 0,
+      "blend": "source-over",
+      "visible": true,
+      "engine": "expressive",
+      "stroke": 1,
+      "flow": 1,
+      "texture": 1,
+      "seed": 314,
+      "reveal": false,
+      "keyframes": [],
+      "ease": "smooth",
+      "reaction": {
+        "band": "full",
+        "gain": 1,
+        "smooth": 0,
+        "bass": 1,
+        "mid": 1,
+        "treble": 1
+      },
+      "chain": []
+    }
+  ],
+  "ratio": "9:16",
+  "caption": "Signal Bloom",
+  "subtitle": "Nectra Forma / Artist study",
+  "typography": "minimal",
+  "fontSize": 0.85,
+  "border": false,
+  "labels": true,
+  "transparent": false,
+  "intensity": 1,
+  "density": 1,
+  "palette": {
+    "bg": "#f1f4f7",
+    "colors": [
+      "#273649",
+      "#78899c",
+      "#b0afc3",
+      "#899eaa"
+    ]
+  }
+}

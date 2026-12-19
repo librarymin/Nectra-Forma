@@ -1,0 +1,20 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <AssemblyName>NectraForma</AssemblyName>
+    <Version>0.21.0</Version>
+    <Product>Nectra Forma</Product>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Microsoft.Web.WebView2" Version="1.0.2277.86" />
+    <Content Include="..\index.html;..\studio.css;..\forma.js;..\composition.js;..\composition-engine.js;..\music.js;..\studio-services.js;..\art-engine.js;..\offline-render.js;..\shader-engine.js;..\material-engine.js;..\motion-engine.js;..\animation.js;..\studio-ui.js;..\visual-engine.js;..\organic-engine.js;..\gpu-effects.js;..\effect-chain.js;..\art-templates.js">
+      <Link>assets\%(Filename)%(Extension)</Link>
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+      <CopyToPublishDirectory>PreserveNewest</CopyToPublishDirectory>
+    </Content>
+  </ItemGroup>
+</Project>
