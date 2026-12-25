@@ -5,11 +5,14 @@ on:
   workflow_dispatch:
 permissions:
   contents: read
+
 jobs:
   linux:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
@@ -20,10 +23,23 @@ jobs:
       - run: pip install -r requirements-test.txt
       - run: sudo apt-get update && sudo apt-get install -y ffmpeg libegl1 libgles2 libgl1-mesa-dri
       - run: python tests/run_suite.py --jobs 2
+      - name: Package browser portable
+        run: python tools/package_release.py --kind browser
+      - name: Upload Browser Portable
+        uses: actions/upload-artifact@v4
+        with:
+          name: Nectra-Forma-Browser-Portable
+          path: dist/*-Browser-Portable.zip
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 14
+
   windows:
     runs-on: windows-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
@@ -35,4 +51,58 @@ jobs:
           dotnet-version: '8.0.x'
       - run: npm install --no-audit --no-fund
       - run: python tests/run_suite.py --core --jobs 2
-      - run: dotnet publish Windows/NectraForma.csproj -c Release -r win-x64 --self-contained false -o Desktop
+      - name: Publish Windows x64
+        run: dotnet publish Windows/NectraForma.csproj -c Release -r win-x64 --self-contained false -o Desktop
+      - name: Package Windows portable
+        run: python tools/package_release.py --kind win64
+      - name: Upload Win64 Portable
+        uses: actions/upload-artifact@v4
+        with:
+          name: Nectra-Forma-Win64-Portable
+          path: dist/*-Win64-Portable.zip
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 14
+
+  release:
+    name: Publish tagged release
+    needs: [linux, windows]
+    if: github.event_name == 'push' && startsWith(github.ref, 'refs/tags/v')
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    concurrency:
+      group: forma-release-${{ github.ref }}
+      cancel-in-progress: false
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: Nectra-Forma-Browser-Portable
+          path: release-assets
+      - uses: actions/download-artifact@v4
+        with:
+          name: Nectra-Forma-Win64-Portable
+          path: release-assets
+      - name: Publish release
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          TAG: ${{ github.ref_name }}
+        run: |
+          set -euo pipefail
+          browser="release-assets/Nectra-Forma-${TAG}-Browser-Portable.zip"
+          windows="release-assets/Nectra-Forma-${TAG}-Win64-Portable.zip"
+          test -f "$browser"
+          test -f "$windows"
+          # Never overwrite an existing release or its assets on retry.
+          if gh release view "$TAG" --repo "$GH_REPO" >/dev/null 2>&1; then
+            echo "Release $TAG already exists; keeping it unchanged."
+            echo "If needed, download these artifacts and upload missing assets manually."
+            exit 0
+          fi
+          flags=()
+          if [[ "$TAG" == v0.* || "$TAG" == *-* ]]; then flags+=(--prerelease); fi
+          gh release create "$TAG" "$browser" "$windows" \
+            --repo "$GH_REPO" --verify-tag --title "Nectra Forma $TAG" \
+            --generate-notes "${flags[@]}"
