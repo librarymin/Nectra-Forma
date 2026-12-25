@@ -8,5 +8,22 @@ const run=(s)=>vm.runInContext(s,sb),hash=()=>require('crypto').createHash('sha2
 
 const ids=['bluehour','papermoon','mistral','afterimage','lumen','daybreak'];
 for(const id of ids){run(`templateLayout('${id}');$('caption').value='This is a long album title for an editorial artwork';$('subtitle').value='Artist';renderScene(preview,0)`);const first=hash();let state=JSON.parse(JSON.stringify(run('sceneState()')));sb.state=state;run('applyScene(state);renderScene(preview,0)');assert.equal(hash(),first);assert.notEqual(state.backgroundStyle,'flat');state.backgroundStyle='bad';assert.throws(()=>run('applyScene(state)'));delete state.backgroundStyle;run('applyScene(state)');assert.equal(run('backgroundMode()'),'flat');console.log(id,'background persistence and old-scene migration passed')}
-const c=createCanvas(300,400).getContext('2d');sb.c=c;run("c.font='24px Georgia'");assert(run("editionWrap(c,'A quiet song in winter',160).length")<=2);assert.equal(run("editionWrap(c,'unbreakablylongtext',10)"),null);
+const c=createCanvas(300,400).getContext('2d');sb.c=c;
+// Georgia may fall back to a different font on headless CI. Derive the
+// available width from the actual Canvas metrics rather than a fixed 160 px.
+for(const font of ['24px Georgia','40px sans-serif']){
+ c.font=font;
+ const title='A quiet song in winter';
+ sb.wrapLimit=Math.ceil(Math.max(c.measureText('A quiet song').width,c.measureText('in winter').width));
+ const lines=run("editionWrap(c,'A quiet song in winter',wrapLimit)");
+ assert.ok(Array.isArray(lines),'Expected the title to fit within two lines: '+font);
+ assert.equal(lines.join(' '),title);
+ assert.ok(lines.length<=2 && lines.every(line=>c.measureText(line).width<=sb.wrapLimit));
+ // Force wrapping and verify the maximum-line rejection independently.
+ sb.wordLimit=Math.ceil(c.measureText('echo').width);
+ assert.deepEqual(Array.from(run("editionWrap(c,'echo echo',wordLimit)")),['echo','echo']);
+ assert.equal(run("editionWrap(c,'echo echo echo',wordLimit)"),null);
+ sb.tooNarrow=Math.max(0,c.measureText('unbreakablylongtext').width-1);
+ assert.equal(run("editionWrap(c,'unbreakablylongtext',tooNarrow)"),null);
+}
 console.log('Typography wrapping checks passed');
