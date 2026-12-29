@@ -1,6 +1,6 @@
 {
   "name": "nectra-forma",
-  "version": "0.21.0",
+  "version": "0.22.1",
   "private": true,
   "description": "Local-first generative visual art studio; test tools only",
   "scripts": {

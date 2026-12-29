@@ -1,0 +1,11 @@
+Forma v0.22.1 GitHub source update (from v0.21.0 or the v0.22 local preview)
+
+The files at the ZIP root replace/add paths in the Nectra-Forma repository.
+Preserve the existing Samples/ directory and unchanged files. Do not upload the ZIP itself.
+Commit all files together, including hidden .github/workflows/ci.yml and .gitattributes.
+Run Actions on main, check both Linux and Windows jobs, including extracted application smoke tests.
+Only after they succeed, create/push a new v0.22.1 tag pointing to the verified commit.
+The workflow packages Browser and self-contained Win64 ZIPs and publishes the tag as a pre-release.
+Do not replace/delete earlier release tags. The folder Desktop is build output, not source.
+The .NET runtime is included in the Windows portable; WebView2 still needs to be installed.
+Active feature development ends with this preview, no claim of 1.0 stability.

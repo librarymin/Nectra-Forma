@@ -28,7 +28,7 @@ assert.equal(run('autoScenes'),false);assert.equal(run('sceneInterval'),8);asser
 assert.equal(run('layers[0].engine'),'classic');assert.equal(run('layers[0].stroke'),1);assert(!run("Object.hasOwn(layers[0],'extra')"));
 run("const injected=sceneState();injected.layers[0].extra='not used';injected.stems.vocals={name:'Vocal',offset:0,volume:.5,buffer:null,analysis:null,privateField:'ignored'};stems.vocals={buffer:{duration:1},analysis:{frames:[emptyFrame()],step:.04},name:'Vocal',offset:0,volume:1};applyScene(injected)");
 assert(run('!!stems.vocals.buffer'));assert(!run("Object.hasOwn(stems.vocals,'privateField')"));assert.equal(run('stems.vocals.volume'),.5);assert(!run("Object.hasOwn(layers[0],'extra')"));
-const d=run('diagnosticReport()');assert.equal(d.version,'0.21.0');assert(!JSON.stringify(d).includes('Recovery test'));assert(!Object.hasOwn(d,'token'));
+const d=run('diagnosticReport()');assert.equal(d.version,'0.22.1');assert(!JSON.stringify(d).includes('Recovery test'));assert(!Object.hasOwn(d,'token'));
 console.log('Recovery: unchanged/no overwrite, save/restore/forget/disabled, malformed draft, legacy migration defaults, unknown field stripping, stem integrity and private diagnostics passed');
 
 for(const id of ['frostlight','roseveil','quiettide','afterdark']){

@@ -1,7 +1,7 @@
 """Run release tests with isolated output paths and explicit pass/fail reporting."""
 import argparse, concurrent.futures, json, os, pathlib, subprocess, sys, tempfile, time
 ROOT=pathlib.Path(__file__).resolve().parents[1]
-CORE=["core.cjs","composition_checks.cjs","edition_checks.cjs","quality_checks.cjs","workspace_checks.cjs","release_checks.cjs","organic_checks.cjs"]
+CORE=["startup_safe.cjs","core.cjs","composition_checks.cjs","edition_checks.cjs","quality_checks.cjs","workspace_checks.cjs","release_checks.cjs","organic_checks.cjs"]
 FULL=["art_collection.cjs","material_motion.cjs","local_helper.py","offline_helper.py","shader_egl.py","material_egl.py","effects_egl.py"]
 def main():
     p=argparse.ArgumentParser();p.add_argument("--core",action="store_true");p.add_argument("--jobs",type=int,default=2);p.add_argument("--report",type=pathlib.Path);a=p.parse_args()

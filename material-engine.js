@@ -197,10 +197,119 @@ function materialSampleCount(quality,w,h,thumb,intent,profile){
  if(intent==='export'&&profile==='studio')return 4;
  return Math.max(w,h)>=1800?4:1;
 }
+// Forma Silk Surface — original parametric artwork. Closed mesh with
+// projected depth, analytic lighting and deterministic musical deformation.
+let silkRaster=null;
+function drawSilkSurface(c,w,h,t,col,p,a,idx,thumb){
+ const S=Math.min(w,h), T=Math.PI*2, flow=p.flow||1, time=t*.19*flow;
+ const energy=Math.min(1,a[3]||0), bass=Math.min(1,a[0]||0);
+ const seed=(p.seed||314)*.0007, phase=time+seed;
+ if(idx===3){
+  // Airy folded silk: projected, continuous filaments, no polygons or noisy dots.
+  const count=thumb?46:120,steps=thumb?72:156;
+  c.save();c.translate(w*.5,h*.46);c.rotate(-.27+.08*Math.sin(phase*.7));
+  const grad=c.createLinearGradient(-S*.36,-S*.28,S*.36,S*.30);
+  grad.addColorStop(0,col[0]+'a0');grad.addColorStop(.28,col[1]+'ef');grad.addColorStop(.49,col[0]+'aa');grad.addColorStop(.69,col[2]+'e8');grad.addColorStop(.87,col[3]+'e0');grad.addColorStop(1,col[0]+'a0');
+  for(let k=0;k<count;k++){
+   const v=k/(count-1),z=(v-.5)*2;
+   c.beginPath();
+   for(let j=0;j<=steps;j++){
+    const u=j/steps,phi=u*T,env=Math.pow(Math.sin(Math.PI*u),.66),twist=phi*.85+phase*.45;
+    let xx=(u-.5)*S*.83+Math.sin(phi*1.4+phase)*S*.064+z*.072*S*Math.sin(twist);
+    let yy=S*(.135*Math.sin(phi+.1+phase*.4)+.07*Math.cos(phi*2.2-phase*.22)+z*.24*env*Math.cos(twist)+bass*.025*Math.sin(phi*2.2));
+    j?c.lineTo(xx,yy):c.moveTo(xx,yy);
+   }
+   c.strokeStyle=grad;c.globalAlpha=.42+.50*Math.sin(v*Math.PI);c.lineWidth=Math.max(.45,S*.00125)*(1+.4*energy);c.stroke();
+  }
+  c.restore();return;
+ }
+ const high=Math.max(w,h)>1800&&!thumb, M=thumb?48:high?180:112,N=thumb?10:high?32:22;
+ const tone=col.map(x=>[1,3,5].map(i=>parseInt(x.slice(i,i+2),16)));
+ const mix=(x,y,f)=>x.map((v,i)=>v+(y[i]-v)*f);
+ const cos=Math.cos,sin=Math.sin;
+ // Closed ribbon / shell geometries. Each is distinct and bounded.
+ function surface(u,v){
+  const theta=u*T, q=v*T, twist=theta*(idx===1?3:2)+phase*.4;
+  let x,y,z, radius, width, height;
+  if(idx===1){
+    radius=.25+.051*cos(5*theta+phase)+.022*sin(3*theta-phase);
+    width=.073+.022*cos(5*theta+phase);
+    x=(radius+width*cos(q))*cos(theta);y=(radius+width*cos(q))*sin(theta);z=.083*sin(q)+.067*sin(5*theta+phase);
+  }else if(idx===2){
+    const env=Math.pow(Math.max(0,sin(Math.PI*u)),.45);width=.126*env+.007;
+    const d=width*cos(q);x=(u-.5)*.66+.055*sin(theta+phase);y=.135*sin(theta*1.35+phase*.35)+d*cos(twist*.62);z=.108*cos(theta-phase*.2)+d*sin(twist*.62)+.023*sin(q)*env;
+  }else if(idx===3){
+    radius=.22+.067*sin(2*theta+phase);width=.100;
+    const d=width*cos(q),r=radius+d*cos(theta+phase);
+    x=r*cos(theta);y=r*sin(theta);z=.16*sin(theta-phase)+d*sin(theta+phase)+.034*sin(q);
+  }else if(idx===4){
+    radius=.235+.042*sin(3*theta+phase);width=.095+.025*cos(3*theta+phase);
+    x=(radius+width*cos(q))*cos(theta);y=(radius+width*cos(q))*sin(theta);z=.088*sin(q)+.095*sin(2*theta+phase);
+  }else{
+    radius=.237+.057*cos(3*theta+phase);width=.108*(.91+.09*sin(3*theta+phase));
+    const d=width*cos(q),r=radius+d*cos(twist);
+    x=r*cos(theta);y=r*sin(theta);z=.09*sin(3*theta+phase)+d*sin(twist)+.040*sin(q);
+  }
+  const scale=1+.055*bass*Math.min(1.5,p.motionDepth??.75), rx=.47+.15*sin(phase*.52), rz=-.48+.12*sin(phase*.42);
+  const yy=y*cos(rx)-z*sin(rx),zz=y*sin(rx)+z*cos(rx);
+  return [(x*cos(rz)-yy*sin(rz))*scale,(x*sin(rz)+yy*cos(rz))*scale,zz*scale];
+ }
+ function normal(a,b,d){
+  const x=b.map((k,i)=>k-a[i]),y=d.map((k,i)=>k-a[i]);
+  const n=[x[1]*y[2]-x[2]*y[1],x[2]*y[0]-x[0]*y[2],x[0]*y[1]-x[1]*y[0]],l=Math.hypot(...n)||1;
+  return n.map(k=>k/l);
+ }
+ // Smooth-shaded software rasterizer. Depth testing handles overlapping
+ // ribbons; colors are interpolated per pixel rather than per polygon.
+ const outSize=Math.round(S*.96), R=Math.max(32,Math.min(2400,Math.round(outSize*(thumb?1.2:1.35))));
+ if(!silkRaster||silkRaster.size!==R){
+  const canvas=document.createElement('canvas');canvas.width=canvas.height=R;
+  const ctx=canvas.getContext('2d');silkRaster={size:R,canvas,ctx,image:ctx.createImageData(R,R),z:new Float32Array(R*R)};
+ }
+ const {canvas,ctx,image,z}=silkRaster, pixels=image.data;
+ pixels.fill(0);z.fill(-Infinity);
+ function shade(k,u){
+  if(k[2]<0)k=k.map(x=>-x);
+  const rig=p.lighting||'classic',lx=rig==='pearl'?.26:rig==='noir'?-.64:-.38,ly=rig==='noir'?-.16:-.55;
+  let light=Math.max(0,k[0]*lx+k[1]*ly+k[2]*.74);
+  let rim=Math.pow(1-Math.max(0,k[2]),2),spec=Math.pow(Math.max(0,k[0]*-.22+k[1]*-.32+k[2]*.92),idx===4?24:12);
+  let color=mix(tone[1],tone[2],.5+.5*sin(u*T*1.6+seed));if(rig==='pearl')color=mix(color,[245,216,221],.12);
+  color=mix(color,tone[3],.3+.25*cos(u*T*2+phase));
+  color=mix(color,tone[0],Math.max(0,(rig==='noir'?.66:.47)-light*.64)+rim*.10);
+  return mix(color,[255,255,255],Math.min(.93,.14+light*.47+spec*(idx===4?.65:.36)+energy*.04));
+ }
+ const points=Array.from({length:M+1},(_,i)=>Array.from({length:N+1},(_,j)=>{
+  const u=i/M,v=j/N,a=surface(u,v),s=1/(1-.36*a[2]);
+  const n=normal(surface(u-.0005,v),surface(u+.0005,v),surface(u-.0005,v+.0005));
+  return [R*.5+a[0]*s*R/.96,R*.5+a[1]*s*R/.96,a[2],...shade(n,u)];
+ }));
+ function triangle(a,b,d){
+  const det=(b[1]-d[1])*(a[0]-d[0])+(d[0]-b[0])*(a[1]-d[1]);
+  if(Math.abs(det)<.00001)return;
+  const minX=Math.max(0,Math.floor(Math.min(a[0],b[0],d[0]))),maxX=Math.min(R-1,Math.ceil(Math.max(a[0],b[0],d[0])));
+  const minY=Math.max(0,Math.floor(Math.min(a[1],b[1],d[1]))),maxY=Math.min(R-1,Math.ceil(Math.max(a[1],b[1],d[1])));
+  for(let y=minY;y<=maxY;y++)for(let x=minX;x<=maxX;x++){
+   const ax=x+.5-d[0],ay=y+.5-d[1],u=((b[1]-d[1])*ax+(d[0]-b[0])*ay)/det;
+   const v=((d[1]-a[1])*ax+(a[0]-d[0])*ay)/det, q=1-u-v;
+   if(u<-.00001||v<-.00001||q<-.00001)continue;
+   const k=y*R+x,depth=u*a[2]+v*b[2]+q*d[2];if(depth<=z[k])continue;
+   z[k]=depth;const off=k*4;pixels[off]=u*a[3]+v*b[3]+q*d[3];pixels[off+1]=u*a[4]+v*b[4]+q*d[4];pixels[off+2]=u*a[5]+v*b[5]+q*d[5];pixels[off+3]=255;
+  }
+ }
+ for(let i=0;i<M;i++)for(let j=0;j<N;j++){let a=points[i][j],b=points[i+1][j],d=points[i][j+1],e=points[i+1][j+1];triangle(a,b,d);triangle(b,e,d)}
+ ctx.putImageData(image,0,0);
+ c.save();
+ const sh=c.createRadialGradient(w*.51,h*.68,0,w*.51,h*.68,S*.39);
+ sh.addColorStop(0,'rgba(47,64,91,0.12)');sh.addColorStop(.55,'rgba(47,64,91,0.035)');sh.addColorStop(1,'rgba(47,64,91,0)');
+ c.save();c.translate(0,h*.68);c.scale(1,.37);c.translate(0,-h*.68);c.fillStyle=sh;c.fillRect(w*.5-S*.40,h*.68-S*.4,S*.8,S*.8);c.restore();
+ c.imageSmoothingEnabled=true;c.imageSmoothingQuality='high';c.drawImage(canvas,w*.5-outSize*.5,h*.46-outSize*.5,outSize,outSize);
+
+ c.restore();
+}
 function materialDraw(c,active,w,h,t,f,col,I,D,p,thumb=false){
  const idx=materialLooks.indexOf(active);if(idx<0)return false;
  const state=materialMotion(t,f,I,p),a=state.audio;
- if(!materialFailure)try{
+ if(!formaSafeMode&&!thumbnailRendering&&window.location?.hash==='#gpu'&&!materialFailure)try{
   if(!materialGPU)materialGPU=makeMaterialGPU();const {canvas,gl,program,u}=materialGPU;
   const quality=$('materialQuality').value||'balanced',max=Math.min(gl.getParameter(gl.MAX_TEXTURE_SIZE),...gl.getParameter(gl.MAX_VIEWPORT_DIMS));const [sw,sh]=typeof shaderRasterSize==='function'?shaderRasterSize(w,h,max,thumb):[Math.min(w,max),Math.min(h,max)];
   if(canvas.width!==sw)canvas.width=sw;if(canvas.height!==sh)canvas.height=sh;gl.viewport(0,0,sw,sh);gl.useProgram(program);
@@ -209,5 +318,5 @@ function materialDraw(c,active,w,h,t,f,col,I,D,p,thumb=false){
   for(let i=0;i<4;i++)gl.uniform3fv(u['C'+i],shaderRGB(col[i]));
   gl.drawArrays(gl.TRIANGLES,0,3);if(gl.isContextLost())throw Error('WebGL context lost');c.drawImage(canvas,0,0,w,h);shaderBackend='Material 3D · WebGL2 · '+samples+'× AA';return true;
  }catch(e){materialFailure=e.message;materialGPU=null}
- shaderBackend='Material 3D 미지원 · Legacy 대체';shaderFallback(c,['glass','chrysalis','silk','pearl','kinetic'][idx],w,h,t,a,col,D,p);return true;
+ shaderBackend='Silk Surface · Canvas 2D';drawSilkSurface(c,w,h,t,col,p,a,idx,thumb);return true;
 }

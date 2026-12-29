@@ -2,13 +2,13 @@
 // Curated, independently designed art direction presets, not copies of external artwork.
 const artTemplates={
   frostlight:{label:'Frostlight',ratio:'4:5',style:'edition',background:'studio',palette:{bg:'#edf5fa',colors:['#263f58','#94d2e8','#c4c8eb','#b2ddd9']},items:[
-  ['aeroglass',.025,.075,1.03,1,{lighting:'daylight',rotation:-19,motionStyle:'cinematic',motionDepth:.65,flow:.65,layerShadow:.23}]],fx:[],font:.92},
+  ['opalveil',-.015,.05,1.20,.24,{rotation:-28,flow:.38,mask:{kind:'radial',size:.43,feather:.30}}],['aeroglass',.025,.065,.95,1,{lighting:'daylight',rotation:-19,motionStyle:'cinematic',motionDepth:.65,flow:.65,layerShadow:.23}]],fx:[['grain',.10]],font:.92},
   roseveil:{label:'Rose Veil',ratio:'4:5',style:'edition',background:'studio',palette:{bg:'#fff5f4',colors:['#573d54','#deb6c5','#d1c5ed','#e7c3b7']},items:[
-  ['satinloop',.02,.065,1.02,1,{lighting:'pearl',rotation:30,motionStyle:'ripple',motionDepth:.6,flow:.62,layerShadow:.18}]],fx:[],font:.92},
+  ['aeolian',.0,.075,1.18,.19,{rotation:21,flow:.38,stroke:.6}],['satinloop',.02,.005,1.02,1,{lighting:'pearl',rotation:30,motionStyle:'ripple',motionDepth:.6,flow:.62,layerShadow:.18}]],fx:[['grain',.09]],font:.92},
   quiettide:{label:'Quiet Tide',ratio:'4:5',style:'edition',background:'studio',palette:{bg:'#eef8f4',colors:['#315b5b','#a6d8cb','#b8d0e7','#d7e5c4']},items:[
   ['aeolian',0,.075,1.15,.12,{rotation:-18,mask:{kind:'radial',size:.38,feather:.28}}],['opalveil',-.02,.075,.91,1,{lighting:'daylight',rotation:12,motionStyle:'drift',motionDepth:.48,flow:.50,layerShadow:.20}]],fx:[],font:.92},
   afterdark:{label:'After Dark',ratio:'4:5',style:'edition',background:'studio',palette:{bg:'#131925',colors:['#e2e8f7','#5c719b','#88729c','#739bac']},items:[
-  ['mercuryfold',.01,.065,.98,1,{lighting:'noir',rotation:18,motionStyle:'cinematic',motionDepth:.7,flow:.64,layerShadow:.15}]],fx:[],font:.92},
+  ['murmur',.01,.06,1.20,.20,{rotation:-27,flow:.35,mask:{kind:'radial',size:.46,feather:.25}}],['mercuryfold',.01,.06,.94,1,{lighting:'noir',rotation:18,motionStyle:'cinematic',motionDepth:.7,flow:.64,layerShadow:.15}]],fx:[],font:.92},
  breeze:{label:'Azure Studies',ratio:'4:5',style:'editorial',palette:{bg:'#f7faff',colors:['#245072','#719ec4','#aaa4cb','#69a79e']},items:[['aeolian',0,.04,.89,1],['murmur',.10,.15,.38,.46]],fx:[['grain',.42]],font:.78},
  pigment:{label:'Pigment Journal',ratio:'4:5',style:'editorial',palette:{bg:'#faf6ee',colors:['#844e66','#d29a91','#847eab','#b5a47c']},items:[['lacuna',-.015,.04,.88,1],['paperfold',.16,.12,.65,.37]],fx:[['grain',.55]],font:.72},
  silver:{label:'Silver Current',ratio:'9:16',style:'minimal',palette:{bg:'#f1f4f7',colors:['#273649','#78899c','#b0afc3','#899eaa']},items:[['foldlight',0,-.04,.90,1],['aeolian',-.025,.17,.75,.63]],fx:[['chromatic',.13],['grain',.25]],font:.85},

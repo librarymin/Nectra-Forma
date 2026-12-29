@@ -268,7 +268,7 @@ function shaderRGB(hex){return [1,3,5].map(i=>parseInt(hex.slice(i,i+2),16)/255)
 function shaderDraw(c,active,w,h,t,f,col,I,D,params){
  if(!shaderLooks.includes(active))return false;
  const audio=params.engine==='classic'?shaderAudio(f,I):studioEnvelope(t,f,I);
- if(!shaderFailure)try{
+ if(!formaSafeMode&&!thumbnailRendering&&!shaderFailure)try{
   if(!shaderGPU)shaderGPU=makeShaderGPU();const {canvas,gl,program,u}=shaderGPU;
   const limit=Math.min(gl.getParameter(gl.MAX_TEXTURE_SIZE),gl.getParameter(gl.MAX_VIEWPORT_DIMS)[0],gl.getParameter(gl.MAX_VIEWPORT_DIMS)[1]);const [sw,sh]=typeof shaderRasterSize==='function'?shaderRasterSize(w,h,limit,Math.max(w,h)<=200):[Math.min(w,limit),Math.min(h,limit)];
   if(canvas.width!==sw)canvas.width=sw;if(canvas.height!==sh)canvas.height=sh;gl.viewport(0,0,sw,sh);gl.useProgram(program);gl.uniform2f(u.Size,sw,sh);const idx=shaderLooks.indexOf(active);gl.uniform1i(u.Mode,params.engine==='classic'&&idx<6?idx:idx+6);for(let [k,v] of Object.entries({Time:t,Bass:audio[0],Mid:audio[1],High:audio[2],Energy:audio[3],Flow:params.flow,Stroke:params.stroke,Texture:params.texture,Seed:params.seed%10000}))gl.uniform1f(u[k],v);

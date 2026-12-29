@@ -52,14 +52,15 @@ def main():
                 "Extract the entire ZIP before starting.\n"
                 "Windows: Start-Browser.bat opens the browser core.\n"
                 "Linux/macOS: open index.html in a supported desktop browser.\n"
+                "Default Studio renderer starts without WebGL. GPU mode is experimental.\n"
                 "Optional local MP4/AI features need Python, FFmpeg and separate dependencies.\n"
             )
             if args.kind == "win64":
                 readme += (
                     "\nWindows x64 desktop launch: Start-Windows.bat\n"
-                    "Requires Microsoft .NET 8 Desktop Runtime (x64) and Edge WebView2 Runtime.\n"
+                    "Includes .NET 8 runtime; Microsoft Edge WebView2 Runtime is required.\n"
                     "No .NET SDK is needed to launch the packaged executable.\n"
-                    "Unsigned preview; the actual Windows GUI/GPU runtime is not exercised by CI.\n"
+                    "Unsigned experimental preview; CI tests startup and visual selection, not performance.\n"
                 )
             archive.writestr(PREFIX + "PORTABLE-START.txt", readme)
         with zipfile.ZipFile(temporary) as archive:
@@ -68,14 +69,18 @@ def main():
                 raise ValueError(f"Corrupt ZIP entry: {bad}")
             names = set(archive.namelist())
             required = ["LICENSE", "index.html", "studio.css", "forma.js", "composition.js",
-                        "Start-Browser.bat", "Start-Windows.bat", "local_studio.py", "PORTABLE-START.txt"]
+                        "Start-Browser.bat", "Start-Windows.bat", "Start-Safe-Mode.bat", "Start-Safe-Mode.html", "Start-GPU-Browser.bat", "Start-GPU-Browser.html", "local_studio.py", "PORTABLE-START.txt"]
             required += re.findall(r'<script[^>]+src="([^"]+)"', archive.read(PREFIX + "index.html").decode("utf-8"))
             if args.kind == "win64":
-                required += ["Desktop/NectraForma.exe", "Desktop/assets/index.html"]
+                required += ["Desktop/NectraForma.exe", "Desktop/coreclr.dll", "Desktop/assets/index.html", "Desktop/assets/studio.css"]
                 required += ["Desktop/assets/" + name for name in required if name.endswith(".js") and not name.startswith("Desktop/")]
             absent = [n for n in required if PREFIX + n not in names]
             if absent:
                 raise ValueError(f"Package missing required files: {absent}")
+            if args.kind == "win64":
+                for name in ["index.html", "studio.css"] + [n for n in required if n.endswith(".js") and not n.startswith("Desktop/")]:
+                    if archive.read(PREFIX+name) != archive.read(PREFIX+"Desktop/assets/"+name):
+                        raise ValueError("Desktop assets differ from browser assets: "+name)
         temporary.replace(dest)
     finally:
         temporary.unlink(missing_ok=True)

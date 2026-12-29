@@ -15,7 +15,7 @@ def fail(path,headers,code):
     except urllib.error.HTTPError as e:assert e.code==code,(e.code,code)
     else:raise AssertionError("expected error")
 try:
-    c=json.loads(req("/api/config"));assert c["version"]=="0.21.0" and c["token"]==h.TOKEN
+    c=json.loads(req("/api/config"));assert c["version"]=="0.22.1" and c["token"]==h.TOKEN
     fail("/api/config",{"Origin":"https://example.invalid"},403)
     fail("/api/config",{"Sec-Fetch-Site":"cross-site"},403)
     fail("/api/config",{"Host":"example.invalid"},403)

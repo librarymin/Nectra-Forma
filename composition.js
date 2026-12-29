@@ -118,13 +118,13 @@ function renderScene(canvas,t,previewPass=false,mode='export'){
    const c=canvas.getContext('2d');c.save();c.clearRect(0,0,w,h);c.imageSmoothingEnabled=true;c.imageSmoothingQuality='high';c.drawImage(hiResCanvas,0,0,w,h);c.restore();posterText(c,w,h,t);
    if(!previewPass)$('renderQualityInfo').textContent=plan.w+' × '+plan.h+' → '+w+' × '+h+' · SSAA';
   }
-  if(previewPass)$('previewRenderInfo').textContent=Math.round(plan.scale*100)+'% raster · '+plan.w+' × '+plan.h+' · '+previewTargetFPS()+' fps target';
+  if(previewPass)$('previewRenderInfo').textContent=(formaSafeMode?'Studio · ':'')+Math.round(plan.scale*100)+'% raster · '+plan.w+' × '+plan.h+' · '+previewTargetFPS()+' fps target';
  }finally{renderIntent=oldIntent;renderProfile=oldProfile;}
 }
 function renderSceneRaster(canvas,t,previewPass=false,includeText=true){
  fxFrameGPU=fxFrameCPU=0;const c=canvas.getContext('2d'),w=canvas.width,h=canvas.height,visible=activeLayers(t);c.imageSmoothingEnabled=true;c.imageSmoothingQuality='high';c.clearRect(0,0,w,h);
  let usedGPU=false;
- if(previewPass&&$('gpu').checked&&!gpuFailed&&backgroundMode()==='flat'&&visible.every(l=>l.blend==='source-over'&&l.mask?.kind!=='previous'&&!l.layerShadow)){try{if(!gpuEngine)gpuEngine=createGPUCompositor();gpuEngine.draw(w,h,t,visible);c.drawImage(gpuEngine.canvas,0,0);usedGPU=true;$('gpuStatus').textContent='WebGL2 · Normal 합성'}catch(e){gpuFailed=true;$('gpuStatus').textContent='WebGL 사용 불가 · Canvas 2D로 전환'}}
+ if(!formaSafeMode&&previewPass&&$('gpu').checked&&!gpuFailed&&backgroundMode()==='flat'&&visible.every(l=>l.blend==='source-over'&&l.mask?.kind!=='previous'&&!l.layerShadow)){try{if(!gpuEngine)gpuEngine=createGPUCompositor();gpuEngine.draw(w,h,t,visible);c.drawImage(gpuEngine.canvas,0,0);usedGPU=true;$('gpuStatus').textContent='WebGL2 · Normal 합성'}catch(e){gpuFailed=true;$('gpuStatus').textContent='WebGL 사용 불가 · Canvas 2D로 전환'}}
  if(!usedGPU){drawCPU(c,w,h,t,visible);if(previewPass&&!gpuFailed)$('gpuStatus').textContent=$('gpu').checked?'마스크 / 그림자 / 혼합 · Canvas 2D':'Canvas 2D'}
  postProcess(c,w,h,t);runEffectChain(c,w,h,t,masterChain,frame(t),!$('transparent').checked);
  if(previewPass)$('fxBackendStatus').textContent=fxFrameGPU&&fxFrameCPU?'Mixed GPU / Canvas':fxFrameGPU?'GPU · WebGL2':fxFrameCPU?(fxPreference==='canvas'?'Canvas · compatibility':'Canvas fallback · '+gpuFxError):'No active chain';

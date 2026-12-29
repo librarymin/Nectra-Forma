@@ -6,7 +6,7 @@ if errorlevel 1 (
   pause
   exit /b 1
 )
-dotnet publish "%~dp0Windows\NectraForma.csproj" -c Release -r win-x64 --self-contained false -o "%~dp0Desktop"
+dotnet publish "%~dp0Windows\NectraForma.csproj" -c Release -r win-x64 --self-contained true -o "%~dp0Desktop"
 if errorlevel 1 (
   echo Build failed. See the messages above.
   pause

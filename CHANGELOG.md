@@ -1,3 +1,18 @@
+## v0.22.1 — final experimental preview
+
+- Preserve v0.22 visuals and project format.
+- Render first frame before deferred thumbnails; keep thumbnail work out of playback.
+- Report startup/render failures and recover the render loop.
+- Self-contained Win64 package and startup watchdog; test extracted archives in CI.
+- End active feature development.
+
+## v0.22.0 — Air Studio
+
+- White/pastel workspace redesign.
+- Original CPU material renderer with smooth per-pixel depth-tested shading, thin silk filaments and motion.
+- Progressive thumbnail rendering, default low-cost Studio startup and opt-in legacy GPU mode.
+- Updated collection artwork, preserved project format 9.
+
 # v0.21 · Studio Lighting
 
 - Four per-layer studio lighting rigs (Classic + Daylight, Pearl, Noir).

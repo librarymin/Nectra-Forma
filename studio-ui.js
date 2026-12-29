@@ -263,8 +263,8 @@ function initRecovery(){
 }
 // User-requested diagnostics exclude track/file names and helper tokens.
 function diagnosticReport(){
- let gl='not tested';try{const c=document.createElement('canvas'),g=c.getContext('webgl2');if(g){gl='available';g.getExtension('WEBGL_lose_context')?.loseContext()}else gl='unavailable'}catch{gl='unavailable'}
- return {version:'0.21.0',projectFormat:9,webgl2:gl,webAudio:typeof AudioContext!=='undefined'||typeof webkitAudioContext!=='undefined',mediaRecorder:typeof MediaRecorder!=='undefined',captureStream:typeof preview.captureStream==='function',localHelper:!!helperConfig,helperVersion:helperConfig?.version||null,ffmpeg:!!helperConfig?.ffmpeg,aiEnvironment:!!helperConfig?.ai,storage:recoveryStorageFailed?'unavailable':'not known to fail',preview:[preview.width,preview.height],lookCount:modes.length,collectionCount:Object.keys(artTemplates).length};
+ let gl=formaSafeMode?'disabled (safe mode)':'not tested';if(!formaSafeMode)try{const c=document.createElement('canvas'),g=c.getContext('webgl2');if(g){gl='available';g.getExtension('WEBGL_lose_context')?.loseContext()}else gl='unavailable'}catch{gl='unavailable'}
+ return {version:'0.22.1',safeMode:formaSafeMode,projectFormat:9,webgl2:gl,webAudio:typeof AudioContext!=='undefined'||typeof webkitAudioContext!=='undefined',mediaRecorder:typeof MediaRecorder!=='undefined',captureStream:typeof preview.captureStream==='function',localHelper:!!helperConfig,helperVersion:helperConfig?.version||null,ffmpeg:!!helperConfig?.ffmpeg,aiEnvironment:!!helperConfig?.ai,storage:recoveryStorageFailed?'unavailable':'not known to fail',preview:[preview.width,preview.height],lookCount:modes.length,collectionCount:Object.keys(artTemplates).length};
 }
 function initDiagnostics(){
  $('diagnosticsRefresh').onclick=()=>{$('diagnosticsText').textContent=JSON.stringify(diagnosticReport(),null,2)};

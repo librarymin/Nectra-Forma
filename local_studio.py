@@ -10,7 +10,7 @@ WORK = tempfile.TemporaryDirectory(prefix="forma-jobs-")
 CODECS = {"h264": ("h264_nvenc", "libx264"), "hevc": ("hevc_nvenc", "libx265"), "av1": ("av1_nvenc", "libsvtav1")}
 MAX_INPUT = 2 * 1024**3
 MAX_JOBS = 4
-APP_VERSION = "0.21.0"
+APP_VERSION = "0.22.1"
 DEFAULT_PORT = 18765
 STALE_RECEIVING_SECONDS = 30 * 60
 STALE_RESULT_SECONDS = 60 * 60
@@ -93,7 +93,7 @@ def do_job(job, source, params):
         update(job,state="error",message=str(e)[-2500:])
 
 class Handler(http.server.BaseHTTPRequestHandler):
-    server_version="FormaLocal/0.21"
+    server_version="FormaLocal/0.22"
     def log_message(self,*_):pass
     def safe_host(self):
         return self.headers.get("Host","") in (f"127.0.0.1:{self.server.server_port}",f"localhost:{self.server.server_port}")

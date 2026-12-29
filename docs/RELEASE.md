@@ -1,14 +1,14 @@
-# Nectra Forma 0.21 — Studio Lighting preview
+# Nectra Forma 0.22.1 — Final experimental preview
 
 ## What to distribute
 
 The ZIP is a source-based portable preview, not a signed installer or prebuilt executable. Extract the entire directory first. Keep `index.html`, all scripts, and CSS together. The browser core does not require npm, Python, FFmpeg or AI weights.
 
-- `Start-Windows.bat`: existing desktop build if present, otherwise browser.
+- `Start-Windows.bat`: Win64 build only; use Start-Browser.bat if absent.
 - `Start-Browser.bat`: explicitly open the browser core.
 - `Start-Local-Studio.bat`: Python loopback service for offline MP4 and optional AI. Default port 18765; if in use, stop the other instance or pass `--port 0` (separate browser storage origin).
 - `Check-Local-Studio.bat`: dependency check without opening the server.
-- `Build-Windows-App.bat`: optional .NET 8 Windows x64 WebView2 build, needs SDK/runtime.
+- `Build-Windows-App.bat`: optional .NET 8 Windows x64 WebView2 build, needs SDK and WebView2. Win64 publishes self-contained.
 
 ## Verification commands
 
@@ -36,7 +36,7 @@ The regression runner records test-level pass/fail and elapsed time. Canvas rend
 - [ ] Measure actual 30/60 FPS preview and 4K export on target GPU; check CUDA/NVENC availability and fallback.
 - [ ] Run GitHub CI (workflow configuration is included but not yet executed remotely).
 - [ ] Capture genuine Windows screenshots; mark as experimental preview.
-- [ ] Publish repository and v0.21.0 tag/release only after owner approval.
+- [ ] Publish repository and v0.22.1 tag/release only after owner approval.
 
 ## Known limits
 

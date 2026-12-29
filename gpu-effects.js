@@ -78,4 +78,4 @@ function makeGpuEffects(){
   gl.bindFramebuffer(gl.FRAMEBUFFER,null);gl.bindTexture(gl.TEXTURE_2D,textures[prev]);gl.uniform1i(u.Mode,-1);gl.drawArrays(gl.TRIANGLES,0,3);if(gl.getError()!==gl.NO_ERROR)throw Error('WebGL effect pipeline error');return canvas;
  }};
 }
-function gpuEffectChain(c,w,h,t,passes,opaque=false){if(fxPreference==='canvas'||gpuFxError)return false;try{if(!gpuFx)gpuFx=makeGpuEffects();let output=gpuFx.render(c.canvas,w,h,t,passes,getPalette().colors,opaque);c.save();c.clearRect(0,0,w,h);c.drawImage(output,0,0);c.restore();fxBackend='WebGL2 · GPU passes';fxFrameGPU++;return true}catch(e){gpuFxError=String(e.message||e);gpuFx=null;return false}}
+function gpuEffectChain(c,w,h,t,passes,opaque=false){if(formaSafeMode||fxPreference==='canvas'||gpuFxError)return false;try{if(!gpuFx)gpuFx=makeGpuEffects();let output=gpuFx.render(c.canvas,w,h,t,passes,getPalette().colors,opaque);c.save();c.clearRect(0,0,w,h);c.drawImage(output,0,0);c.restore();fxBackend='WebGL2 · GPU passes';fxFrameGPU++;return true}catch(e){gpuFxError=String(e.message||e);gpuFx=null;return false}}

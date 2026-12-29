@@ -6,7 +6,7 @@
     <Nullable>enable</Nullable>
     <ImplicitUsings>enable</ImplicitUsings>
     <AssemblyName>NectraForma</AssemblyName>
-    <Version>0.21.0</Version>
+    <Version>0.22.1</Version>
     <Product>Nectra Forma</Product>
   </PropertyGroup>
   <ItemGroup>

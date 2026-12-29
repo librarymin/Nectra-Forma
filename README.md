@@ -25,7 +25,11 @@ Nectra Forma is an independent generative art studio driven by audio and MIDI an
 | Projects | .forma scene files, undo/redo, local settings recovery (media stored separately) |
 | Export | PNG, raster PDF, WebM; optional local FFmpeg MP4 |
 
-## Studio Lighting · v0.21.0
+## Air Studio · v0.22.0
+
+A restyled workspace, five redesigned material looks, progressive thumbnail rendering and refreshed collection previews. The CPU renderer is intentionally the default; the previous GLSL appearance remains available through the experimental GPU launcher. The renderer caps internal raster resolution at 2400 pixels for bounded memory and does not provide equivalent lighting controls to the old GLSL implementation.
+
+## Studio Lighting · v0.21.0 (historical renders)
 
 Classic, Daylight, Pearl and Noir provide distinct analytic studio lighting environments for the five Material 3D looks. The four new collections are Frostlight, Rose Veil, Quiet Tide and After Dark.
 
@@ -43,12 +47,12 @@ The gallery and comparison are actual engine renders, not UI mockups. Still samp
 4. Open an editable project from `Samples/Lighting-Works/` or `Samples/ArtCollections/`.
 5. Adjust layers, palettes and effects, then export.
 
-The browser core needs no npm, Python, FFmpeg or model downloads. WebGL2 is required for the full Material 3D appearance.
+The browser core needs no npm, Python, FFmpeg or model downloads. The default Studio renderer uses a smooth-shaded software mesh and Canvas 2D for reliable startup. The original WebGL renderer is opt-in using Start-GPU-Browser.bat (experimental).
 
 ### Optional local features
 
 - **Offline MP4 export:** install Python 3 and FFmpeg, then run `Start-Local-Studio.bat`. Default address: `http://127.0.0.1:18765/`.
-- **Windows desktop build:** run `Build-Windows-App.bat` with .NET 8 SDK and WebView2 installed. No prebuilt EXE is included.
+- **Windows desktop build:** run `Build-Windows-App.bat` with .NET 8 SDK and WebView2 installed. No prebuilt EXE is included in the source/browser package. The separate Win64 ZIP includes the .NET runtime and requires Edge WebView2.
 - **AI stem separation:** optional Demucs setup with `Setup-AI-Windows.bat`; models and dependencies are installed separately.
 - **Prerequisites check:** run `Check-Local-Studio.bat` for diagnostics.
 
@@ -63,11 +67,11 @@ The browser core needs no npm, Python, FFmpeg or model downloads. WebGL2 is requ
 
 ## Verification and status
 
-This is an experimental **v0.21.0 public preview**, not a stable 1.0 release.
+This is an experimental **v0.22.1 final experimental preview**, not a stable 1.0 release.
 
-The Linux regression suite passed **15/15 tests**, including actual Mesa EGL shader rendering and software FFmpeg encoding. The final material shader recheck also passed. See [test results](docs/TEST-RESULTS.md) and [known limits](docs/RELEASE.md).
+For v0.21.0, the Linux regression suite passed 15/15 tests, including Mesa EGL shader rendering and software FFmpeg encoding. v0.22.1 ends active feature development. See [test results](docs/TEST-RESULTS.md) and [known limits](docs/RELEASE.md).
 
-Actual Windows desktop execution, NVIDIA hardware acceleration, GPU throughput, and hosted GitHub CI have not yet been verified. High-resolution output is subject to texture and supersampling limits; Canvas fallback may look different. Source media are not embedded in project files or drafts.
+The v0.22.1 workflow gates packaging on extracted Chromium and Windows WebView2 startup checks. Local verification does not exercise Windows, NVIDIA hardware or hosted CI. High-resolution output is subject to texture and supersampling limits; Canvas fallback may look different. Source media are not embedded in project files or drafts.
 
 ## Nectra projects
 
