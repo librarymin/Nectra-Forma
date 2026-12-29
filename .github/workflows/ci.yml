@@ -52,7 +52,7 @@ jobs:
       - run: npm install --no-audit --no-fund
       - run: python tests/run_suite.py --core --jobs 2
       - name: Publish Windows x64
-        run: dotnet publish Windows/NectraForma.csproj -c Release -r win-x64 --self-contained false -o Desktop
+        run: dotnet publish Windows/NectraForma.csproj -c Release -r win-x64 --self-contained true -o Desktop
       - name: Package Windows portable
         run: python tools/package_release.py --kind win64
       - name: Upload Win64 Portable
